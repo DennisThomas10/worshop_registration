@@ -26,7 +26,7 @@ export default async (req) => {
   const order = await res.json();
   if (!res.ok) {
     console.error(order);
-    return Response.json({ error: "Could not start payment" }, { status: 502 });
+    return Response.json({ error: "Could not start payment: " + (order.error?.description || JSON.stringify(order)) + " | keyId set: " + Boolean(keyId) + ", secret set: " + Boolean(secret) }, { status: 502 });
   }
   return Response.json({ keyId, orderId: order.id, amount: order.amount });
 };
